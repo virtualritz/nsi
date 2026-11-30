@@ -1,6 +1,6 @@
 [package]
 name = "nsi-sys"
-version = "0.10.0"
+version = "0.10.1"
 authors = ["Moritz Moeller <virtualritz@protonmail.com>"]
 build = "build.rs"
 edition = "2024"
@@ -20,6 +20,9 @@ default = []
 # Omit the NSI callbacks from the generated wrapper. This
 # is for writing a renderer exposting an NSI API.
 omit_functions = []
+# Regenerate the bindings from `include/` with `bindgen` (needs libclang)
+# instead of using the pregenerated `src/bindings*.rs`.
+bindgen = ["dep:bindgen"]
 
 [build-dependencies]
 # 0.73.2 takes `syn` `>=2, <4` and `prettyplease` `>=0.2.7, <0.4`, and
@@ -27,7 +30,7 @@ omit_functions = []
 # handed to a syn-2 `prettyplease::unparse`) no longer resolves. `ndspy-sys`
 # 0.2.3 is still on the 0.72 line, so builds with 3Delight's display driver
 # carry two `bindgen` copies until it moves.
-bindgen = "0.73"
+bindgen = { version = "0.73", optional = true }
 
 [dependencies]
 bitflags = "2"

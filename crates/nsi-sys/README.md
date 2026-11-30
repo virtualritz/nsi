@@ -68,7 +68,8 @@ is a [`bitflags`](https://docs.rs/bitflags) `struct` that wraps the
 
 ## Compile- vs. Runtime
 
-The crate builds as-is, with default features.
+The crate builds as-is, with default features. The bindings ship
+pregenerated, so neither `bindgen` nor libclang is needed to build.
 
 However, at runtime this crate requires a library/renderer that
 implements the ɴsɪ C-API to link against. Currently the only
@@ -79,6 +80,9 @@ renderer that does is [*3Delight*](https://www.3delight.com/).
 * `omit_functions` -- Omit generating bindings for the API's functions. This
   is for the case where you want to expose your own C-API hooks from your
   renderer.
+
+* `bindgen` -- Regenerate the bindings from the bundled headers at build
+  time instead of using the pregenerated ones. Needs libclang.
 
 <!-- cargo-rdme end -->
 

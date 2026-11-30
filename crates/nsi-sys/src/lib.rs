@@ -64,7 +64,8 @@
 //!
 //! # Compile- vs. Runtime
 //!
-//! The crate builds as-is, with default features.
+//! The crate builds as-is, with default features. The bindings ship
+//! pregenerated, so neither `bindgen` nor libclang is needed to build.
 //!
 //! However, at runtime this crate requires a library/renderer that
 //! implements the ɴsɪ C-API to link against. Currently the only
@@ -75,11 +76,21 @@
 //! * `omit_functions` -- Omit generating bindings for the API's functions. This
 //!   is for the case where you want to expose your own C-API hooks from your
 //!   renderer.
+//!
+//! * `bindgen` -- Regenerate the bindings from the bundled headers at build
+//!   time instead of using the pregenerated ones. Needs libclang.
 use bitflags::bitflags;
 use std::os::raw::c_int;
 
 mod c_api {
+    #[cfg(all(feature = "bindgen", not(feature = "omit_functions")))]
     include!(concat!(env!("OUT_DIR"), "/bindings.rs"));
+    #[cfg(all(feature = "bindgen", feature = "omit_functions"))]
+    include!(concat!(env!("OUT_DIR"), "/bindings_omit_functions.rs"));
+    #[cfg(all(not(feature = "bindgen"), not(feature = "omit_functions")))]
+    include!("bindings.rs");
+    #[cfg(all(not(feature = "bindgen"), feature = "omit_functions"))]
+    include!("bindings_omit_functions.rs");
 }
 
 pub use c_api::{
@@ -114,6 +125,30 @@ impl From<i32> for NSIErrorLevel {
             1 => NSIErrorLevel::Info,
             2 => NSIErrorLevel::Warning,
             _ => NSIErrorLevel::Error,
+        }
+    }
+}
+
+/// The shipped `src/bindings*.rs` must be what `bindgen` produces from
+/// `include/`. Run with `--features bindgen` after changing a header.
+#[cfg(all(test, feature = "bindgen"))]
+mod tests {
+    use std::{fs, path::Path};
+
+    #[test]
+    fn shipped_bindings_match_generated() {
+        for file in ["bindings.rs", "bindings_omit_functions.rs"] {
+            let generated = Path::new(env!("OUT_DIR")).join(file);
+            let shipped =
+                Path::new(env!("CARGO_MANIFEST_DIR")).join("src").join(file);
+            assert!(
+                fs::read_to_string(&generated).unwrap()
+                    == fs::read_to_string(&shipped).unwrap(),
+                "{} is stale; regenerate it with\n  cp {} {}",
+                shipped.display(),
+                generated.display(),
+                shipped.display(),
+            );
         }
     }
 }

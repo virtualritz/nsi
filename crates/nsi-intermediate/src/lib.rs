@@ -227,6 +227,7 @@ mod recorder;
 mod resolve;
 mod scene;
 mod stream;
+mod validate;
 
 /// The crate's hash map, hashed by `ahash`.
 ///
@@ -257,3 +258,4 @@ pub use resolve::{
 };
 pub use scene::{Affected, Changes, Node, Scene};
 pub use stream::{Compression, StreamWriter, write_stream, write_stream_with};
+pub use validate::{Required, SceneSchema, ValidationError};

@@ -1098,11 +1098,23 @@ impl Scene {
         }
     }
 
+    /// Drop a node and keep the edges that name it.
+    ///
+    /// This produces the malformed scene [`Scene::validate_links`]
+    /// reports and no recording path can build: `connect` refuses an
+    /// unknown handle and `delete` takes its edges with it. The
+    /// validator checks the shape anyway because another producer may
+    /// hand it a scene.
+    #[cfg(test)]
+    pub(crate) fn forget_node(&mut self, handle: &str) {
+        handle::map_remove(&mut self.nodes, handle);
+    }
+
     /// Whether `handle` names something a connection may refer to.
     ///
     /// ɴsɪ's `.root` and `.global` are reserved and "don't need to be
     /// created", so they count as known without appearing in `nodes`.
-    fn is_known(&self, handle: &str) -> bool {
+    pub(crate) fn is_known(&self, handle: &str) -> bool {
         handle == crate::ROOT
             || handle == crate::GLOBAL
             || handle::map_get(&self.nodes, handle).is_some()

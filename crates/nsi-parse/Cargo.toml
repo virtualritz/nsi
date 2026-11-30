@@ -47,7 +47,7 @@ zstd = { version = "0.14", optional = true }
 [dev-dependencies]
 # The cross-crate and renderdl tests drive a real `Context`.
 nsi-ffi-wrap = { version = "0.12", path = "../nsi-ffi-wrap" }
-nsi-intermediate = { version = "0.3", path = "../nsi-intermediate", features = ["lua", "gzip", "zstd"] }
+nsi-intermediate = { version = "0.4", path = "../nsi-intermediate", features = ["lua", "gzip", "zstd"] }
 rayon = "1"
 
 [package.metadata.docs.rs]

@@ -40,6 +40,7 @@ Directory numbers reflect creation order, not coverage order.
 | `012-attribute-vocabulary` | Draft attribute and node names as the default, legacy names deprecated | in progress |
 | `013-welds` | Weld declarations in `nsi-intermediate`: parse, validate, group by `(weld, id)` | active; T7, T8 open |
 | `014-license-server` | The 3Delight license server helper in `nsi-3delight`: is a license configured, is the server running, start it | active; `start_license_server` manual QA open |
+| `015-nsi-intermediate-validation` | Read-only scene validation in `nsi-intermediate`: link structure, cycles, and a product-supplied `SceneSchema` for required connections and streams | implemented |
 
 `003` arrived with the crate, which was extracted from `nsi-mitsuba`
 once a second backend made its renderer-agnosticism structural rather
@@ -70,9 +71,11 @@ Docs, checkboxes, and TODOs are not evidence by themselves.
 ## Active Spec
 
 Current active feature:
-`specs/005-scene-changes/spec.md`, as `.specify/feature.json` says.
+`specs/015-nsi-intermediate-validation/spec.md`, as
+`.specify/feature.json` says.
 
-It exists because `nsi-moonray` needs an interactive path and a scene
-format cannot express an edit; `003` records a scene and answers
-questions about the whole of it, which is right for a batch flush and
-useless for a viewport.
+It exists because a consumer of `nsi-intermediate` needs one validated
+flush gate and must not write a second scene walker: the crate owns the
+structure and the error type, the product supplies its vocabulary
+through `SceneSchema`. `014-license-server` remains active work in
+`nsi-3delight`; the pointer names the feature currently being edited.

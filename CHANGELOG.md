@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+### `nsi-sys` 0.10.0 -> 0.10.1 (not yet published)
+
+- **Pre-generated bindings.** `src/bindings.rs` and
+  `src/bindings_omit_functions.rs` now ship in the crate, so a default
+  build needs neither `bindgen` nor libclang. Regeneration moved behind
+  the `bindgen` feature; `cargo test -p nsi-sys --features bindgen`
+  checks that the shipped files are what bindgen produces.
+
+### `nsi-intermediate` 0.3.0 -> 0.4.0 (not yet published)
+
+- **Scene validation** (spec 015). `Scene::validate_links` proves every
+  edge endpoint is a node (`.root` and `.global` included) and reports
+  connection cycles. `Scene::validate` adds a product-supplied
+  `SceneSchema`: required connections and stream compatibility. The
+  cycle search is iterative, so a 2,000-node chain cannot overflow the
+  stack, and the error order is deterministic.
+- New public types: `Required`, `SceneSchema`, `ValidationError`. The
+  API is additive; `Recorder`, `Scene` storage and existing signatures
+  are unchanged.
+
 ### `nsi-argument` 0.1.0, `nsi-ffi-wrap` 0.12.0, `nsi-intermediate` 0.3.0, `nsi-parse` 0.3.0
 
 - **New crate `nsi-argument`**: `Arg`, its value types, the `ParamValue`
