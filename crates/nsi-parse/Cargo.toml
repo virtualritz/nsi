@@ -34,7 +34,7 @@ parallel = ["dep:rayon", "dep:ahash"]
 [dependencies]
 ahash = { version = "0.8", optional = true }
 memchr = "2"
-smallvec = "1"
+smallvec = "2"
 # `Arg` without FFI: the parser builds arguments, it never renders, so
 # it does not need `nsi-ffi-wrap` and its `nsi-sys` build.
 nsi-argument = { version = "0.1", path = "../nsi-argument" }
